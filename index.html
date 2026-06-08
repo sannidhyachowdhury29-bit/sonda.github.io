@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonda Attar - Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Sonda Attar</div>
+        <nav>
+            <button onclick="showPage('booking')" class="nav-btn">Book Appointment</button>
+            <button onclick="showPage('login')" class="nav-btn admin-link">Admin Login</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- USER PAGE: Booking Form -->
+        <section id="booking-page" class="page active">
+            <h1>Book Your Appointment</h1>
+            <p>Select your preferred date and time below.</p>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="Enter your phone">
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Time</label>
+                    <select id="time" required>
+                        <option value="" disabled selected>Choose a time</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+            </form>
+
+            <!-- WhatsApp Option -->
+            <div class="whatsapp-section">
+                <p>Or contact us directly on WhatsApp</p>
+                <a href="#" id="whatsappBtn" class="whatsapp-btn" target="_blank">
+                    <span>💬</span> Contact on WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- ADMIN LOGIN PAGE -->
+        <section id="login-page" class="page">
+            <h1>Admin Login</h1>
+            <p>Please login to view appointments.</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUser" required placeholder="Enter username">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPass" required placeholder="Enter password">
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+                <p id="loginError" class="error-msg"></p>
+            </form>
+        </section>
+
+        <!-- ADMIN PANEL PAGE -->
+        <section id="admin-page" class="page">
+            <div class="admin-header">
+                <h1>Admin Panel</h1>
+                <div>
+                    <button onclick="logout()" class="nav-btn">Logout</button>
+                    <button onclick="clearAllData()" class="danger-btn">Reset All Data</button>
+                </div>
+            </div>
+            
+            <table id="adminTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                </tbody>
+            </table>
+            <p id="noDataMsg" style="display:none; text-align:center;">No appointments found.</p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
